@@ -1,0 +1,14 @@
+{% extends 'anketler/base.html' %}
+{% block title %}Profil - Anket İşte{% endblock %}
+{% block content %}
+    <h1>👤 Profil: {{ user.username }}</h1>
+    <ul>
+        <li><strong>Email:</strong> {{ user.email|default:"Belirtilmemiş" }}</li>
+        <li><strong>Katılım Tarihi:</strong> {{ user.date_joined|date:"d M Y" }}</li>
+        <li><strong>Son Giriş:</strong> {{ user.last_login|date:"d M Y H:i" }}</li>
+    </ul>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{% url 'anketler:index' %}" class="btn" style="width: auto; padding: 10px 20px;">Anketlere Dön</a>
+    </div>
+{% endblock %}

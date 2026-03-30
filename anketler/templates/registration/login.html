@@ -1,0 +1,25 @@
+{% extends 'anketler/base.html' %}
+{% block title %}Giriş Yap - Anket İşte{% endblock %}
+{% block content %}
+    <h1>🔑 Giriş Yap</h1>
+    {% if form.errors %}
+        <p style="color: #f44336; font-weight: bold; background: #ffebee; padding: 10px; border-radius: 5px;">⚠️ Kullanıcı adı ve şifreniz uyuşmuyor. Lütfen tekrar deneyin.</p>
+    {% endif %}
+    
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">Kullanıcı Adı:</label>
+            {{ form.username }}
+        </div>
+        <div class="form-group">
+            <label for="id_password">Şifre:</label>
+            {{ form.password }}
+        </div>
+        <button type="submit" class="btn">Giriş Yap</button>
+        <input type="hidden" name="next" value="{{ next|default:'/anketler/' }}" />
+    </form>
+    <p style="text-align: center; margin-top: 20px;">
+        Hesabınız yok mu? <a href="{% url 'anketler:kayit' %}">Kayıt Ol</a>
+    </p>
+{% endblock %}

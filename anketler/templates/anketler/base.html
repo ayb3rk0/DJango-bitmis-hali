@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Anket İşte{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'anketler/style.css' %}">
+    <style>
+        .nav-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(37, 37, 38, 0.9);
+            padding: 8px 30px;
+            margin-bottom: 0px;
+            border-radius: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            border-bottom: 3px solid #007acc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-bar a, .nav-bar button {
+            color: #4ec9b0;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 15px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav-bar a:hover, .nav-bar button:hover {
+            color: #ce9178;
+        }
+        .nav-brand {
+            font-size: 20px;
+            color: #569cd6 !important;
+            margin-left: 0 !important;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #9cdcfe;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #3e3e42;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            box-sizing: border-box;
+        }
+        .btn {
+            background-color: #007acc;
+            color: white !important;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+            text-align: center;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #005f9e;
+        }
+        .helptext {
+            font-size: 12px;
+            color: #808080;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <a href="{% url 'anketler:index' %}" class="nav-brand" style="margin: 0 !important; font-size: 18px;">🏠 Ana Sayfa</a>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+            {% if user.is_authenticated %}
+                <span style="color: #dcdcaa;">👤 {{ user.username }}</span>
+                <a href="{% url 'anketler:profil' %}" style="margin: 0 !important;">Profil</a>
+                <form action="{% url 'logout' %}" method="post" style="margin: 0; display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="margin: 0 !important;">Çıkış</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" style="margin: 0 !important;">Giriş Yap</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 100px;">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

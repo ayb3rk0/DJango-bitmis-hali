@@ -1,0 +1,14 @@
+{% extends 'anketler/base.html' %}
+{% block title %}Ana Sayfa - Anket İşte{% endblock %}
+{% block content %}
+    <h1>💻 Güncel Teknoloji Anketleri</h1>
+    {% if en_yeni_sorular %}
+        <ul>
+        {% for soru in en_yeni_sorular %}
+            <li><a href="{% url 'anketler:detay' soru.id %}">👉 {{ soru.soru_metni }}</a></li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color: #ce9178; text-align: center;">Sistemde henüz hiç anket yok.</p>
+    {% endif %}
+{% endblock %}

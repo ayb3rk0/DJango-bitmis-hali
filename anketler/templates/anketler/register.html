@@ -1,0 +1,24 @@
+{% extends 'anketler/base.html' %}
+{% block title %}Kayıt Ol - Anket İşte{% endblock %}
+{% block content %}
+    <h1>📝 Kayıt Ol</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text }}</span>
+                {% endif %}
+                {% for error in field.errors %}
+                    <p style="color: #f44336; font-size: 12px; margin-top: 5px;">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn">Kayıt Ol</button>
+    </form>
+    <p style="text-align: center; margin-top: 20px;">
+        Zaten hesabınız var mı? <a href="{% url 'login' %}">Giriş Yap</a>
+    </p>
+{% endblock %}
